@@ -92,3 +92,5 @@ Chi tiết: [ai-support-log.md](ai-support-log.md).
 | Ai dùng | Công cụ | AI hỗ trợ khâu nào | Nhóm đã sửa/bác bỏ gì |
 |---|---|---|---|
 | Nguyễn Đức Hải | Claude Code | Đọc đề bài lab trên LMS; soạn nháp Chặng 1–3 từ Insight Summary ngày 17; viết mã HTML/CSS/JS cho 3 micro-prototype, dữ liệu mẫu và canned AI output | *(Nhóm điền sau khi rà lại)* |
+| Nguyễn Tuấn Phong | Claude Code + Claude in Chrome | Bấm thử 3 prototype tìm chỗ khó dùng và sửa lỗi giao diện trước khi test | *(Phong điền sau khi rà lại)* |
+| Nguyễn Tuấn Anh | Google Antigravity | Rà soát checklist nộp bài; kiểm tra chéo mã nguồn Option C với bản thiết kế và sửa lỗi đường thoát / khôi phục bản nháp | *(Tuấn Anh điền sau khi rà lại)* |

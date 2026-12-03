@@ -627,7 +627,7 @@
   /* ---------------------------------------------------------------------
      8. OPTION C — AI rà & đề xuất bản sửa (AI-initiated, người duyệt)
      --------------------------------------------------------------------- */
-  const C = { state: "idle", patch: {}, before: {}, editing: null, timer: null };
+  const C = { state: "idle", patch: {}, before: {}, userBase: null, editing: null, timer: null };
   // patch[id]: undefined | "accepted" | "edited" | "rejected" | "failed"
 
   function startC() {
@@ -637,6 +637,9 @@
   }
 
   function runScanC() {
+    if (!C_PATCHES.some((p) => C.patch[p.id] === "accepted" || C.patch[p.id] === "edited")) {
+      C.userBase = SECTIONS.map((s) => ({ id: s.id, text: getSecText(s.id) }));
+    }
     renderFooter({ submitDisabled: true, submitLabel: "Nộp bài", hint: "Đang rà bài trước khi nộp…" });
     const steps = ["Đọc bài của bạn", "So với 5 tiêu chí rubric", "Ước tính điểm", "Soạn đề xuất sửa"];
     $("#panel").innerHTML =
@@ -707,6 +710,7 @@
       cards +
       '<div class="row" style="margin-top:14px">' +
         '<button class="btn" id="c-back">← Quay lại bài</button>' +
+        '<button class="btn" id="c-peer">Gửi bài cho bạn cùng track xem</button>' +
       "</div>" +
       '<button class="btn-link" id="c-original" style="margin-top:6px">Bỏ qua tất cả, nộp bản gốc để TA chấm</button>' +
       "</div>";
@@ -736,9 +740,10 @@
       drawC(); toast("Đã áp dụng tất cả đề xuất. Bạn vẫn có thể hoàn tác từng mục.");
     };
     $("#c-back").onclick = () => { C.state = "idle"; startC(); };
+    $("#c-peer").onclick = () => toast("Đã sao chép link bản nháp để gửi bạn cùng track (giả lập).");
     $("#c-original").onclick = () => {
       C_PATCHES.slice().reverse().forEach((p) => { if (C.patch[p.id] === "accepted" || C.patch[p.id] === "edited") undoPatch(p); });
-      SECTIONS.forEach((s) => setSecText(s.id, s.text));
+      (C.userBase || SECTIONS).forEach((s) => setSecText(s.id, s.text));
       C.patch = {};
       submit('<p class="small">Bạn đã <b>bỏ qua mọi đề xuất của AI</b> và nộp bản gốc để TA chấm.</p>');
     };
