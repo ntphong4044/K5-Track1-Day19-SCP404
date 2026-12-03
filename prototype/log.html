@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhật ký phiên thử</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  table.log { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.log td, table.log th { border-top: 1px solid var(--border); padding: 5px 6px; text-align: left; vertical-align: top; }
+  table.log th { color: var(--muted); font-size: 12.5px; }
+  tr.pause td { color: var(--warn); }
+  tr.submit td { font-weight: 600; color: var(--ok); }
+  tr.open td { background: var(--brand-soft); font-weight: 600; }
+  .sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+</style>
+</head>
+<body>
+<header class="lms-header">
+  <div><div class="crumb">Nhóm SCP404 · Lab ngày 19 · chỉ dành cho người điều phối</div><div class="title">Nhật ký thao tác phiên thử</div></div>
+  <div class="spacer"></div>
+  <a class="reset" href="index.html" style="text-decoration:none">← Trang bắt đầu</a>
+</header>
+<div class="index-wrap" style="max-width:1000px">
+  <div class="card">
+    <p class="small" style="margin:0">Dữ liệu dưới đây là <b>hành vi khách quan do máy ghi</b> (bấm gì, lúc nào, dừng bao lâu). Nhật ký <b>không</b> ghi lời tester nói, chỗ tester do dự mà không dừng chuột, hay số lần tester hỏi bạn. Những phần đó bạn tự ghi tay. Dùng nhật ký để điền cột OBSERVED trong Feedback Note, không thay cho quan sát.</p>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn btn-primary" id="copy">Sao chép dạng Markdown</button>
+      <button class="btn" id="dl">Tải file .md</button>
+      <button class="btn btn-bad" id="clear">Xoá nhật ký</button>
+    </div>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+(function () {
+  var KEY = "scp404-session-log";
+  var log = null;
+  try { log = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  var out = document.getElementById("out");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function mmss(ms) { var s = Math.max(0, Math.round(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+
+  if (!log || !log.events || !log.events.length) {
+    out.innerHTML = '<div class="card"><p style="margin:0">Chưa có nhật ký trên máy này. Bắt đầu một phiên từ <a href="index.html">trang bắt đầu</a>.</p></div>';
+  } else {
+    var t0 = log.startedAt || log.events[0].t;
+    // Tóm tắt theo option
+    var opts = {};
+    log.events.forEach(function (e) {
+      var o = opts[e.opt] || (opts[e.opt] = { first: null, pauses: 0, longest: 0, open: null, submit: null, clicks: 0, edits: 0 });
+      if (e.type === "open" && o.open == null) o.open = e.t;
+      if ((e.type === "click" || e.type === "edit") && !o.first) o.first = e;
+      if (e.type === "click") o.clicks++;
+      if (e.type === "edit") o.edits++;
+      if (e.type === "pause") { o.pauses++; var n = parseInt(e.detail.replace(/\D/g, ""), 10) || 0; if (n > o.longest) o.longest = n; }
+      if (e.type === "submit") o.submit = e;
+    });
+    var order = (log.order || Object.keys(opts).join("")).split("");
+    var sum = '<div class="card"><h2>Tóm tắt' + (log.tester ? " · Tester " + esc(log.tester) : "") + (log.order ? " · thứ tự " + esc(log.order.split("").join(" → ")) : "") + '</h2><div class="sum-grid">';
+    order.forEach(function (k) {
+      var o = opts[k]; if (!o) { sum += '<div class="crit"><b>Phương án ' + k + '</b><div class="small muted">Chưa mở</div></div>'; return; }
+      sum += '<div class="crit"><b>Phương án ' + k + '</b><div class="small">' +
+        "Hành động đầu tiên: " + (o.first ? esc(o.first.detail) + " (sau " + mmss(o.first.t - o.open) + ")" : "—") + "<br>" +
+        "Số lần bấm: " + o.clicks + " · lần gõ sửa: " + o.edits + "<br>" +
+        "Lần dừng ≥3 giây: " + o.pauses + (o.longest ? " (lâu nhất " + o.longest + " giây)" : "") + "<br>" +
+        "Thời gian tới lúc nộp: " + (o.submit ? mmss(o.submit.t - o.open) : "chưa nộp") +
+        "</div></div>";
+    });
+    sum += "</div></div>";
+
+    var rows = log.events.map(function (e) {
+      return '<tr class="' + e.type + '"><td>' + mmss(e.t - t0) + "</td><td>" + esc(e.opt) + "</td><td>" + esc(e.screen || "") + "</td><td>" + esc(e.detail) + "</td></tr>";
+    }).join("");
+    out.innerHTML = sum + '<div class="card"><h2>Chi tiết (' + log.events.length + ' sự kiện)</h2><table class="log"><thead><tr><th>Thời điểm</th><th>PA</th><th>Màn hình</th><th>Sự kiện</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+
+  function toMarkdown() {
+    if (!log || !log.events) return "";
+    var t0 = log.startedAt || log.events[0].t;
+    var md = "## Nhật ký thao tác" + (log.tester ? " · Tester " + log.tester : "") + (log.order ? " · thứ tự " + log.order.split("").join(" → ") : "") + "\n\n" +
+      "> Máy ghi tự động: chỉ có thao tác và những lần dừng ≥3 giây, không có lời nói.\n\n| Thời điểm | PA | Màn hình | Sự kiện |\n|---|---|---|---|\n";
+    log.events.forEach(function (e) { md += "| " + mmss(e.t - t0) + " | " + e.opt + " | " + (e.screen || "").replace(/\|/g, "/") + " | " + e.detail.replace(/\|/g, "/") + " |\n"; });
+    return md;
+  }
+  document.getElementById("copy").onclick = function () {
+    var md = toMarkdown(); if (!md) return;
+    (navigator.clipboard ? navigator.clipboard.writeText(md) : Promise.reject()).then(function () { document.getElementById("copy").textContent = "✓ Đã sao chép"; }, function () {
+      var ta = document.createElement("textarea"); ta.value = md; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      document.getElementById("copy").textContent = "✓ Đã sao chép";
+    });
+  };
+  document.getElementById("dl").onclick = function () {
+    var md = toMarkdown(); if (!md) return;
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([md], { type: "text/markdown" }));
+    a.download = "nhat-ky-" + (log.tester || "phien") + ".md"; a.click();
+  };
+  var armed = false;
+  document.getElementById("clear").onclick = function () {
+    if (!armed) { armed = true; this.textContent = "Bấm lần nữa để xoá hẳn"; return; }
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  };
+})();
+</script>
+</body>
+</html>

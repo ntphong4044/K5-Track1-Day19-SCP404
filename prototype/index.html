@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP404 · Prototype A/B/C</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="lms-header">
+  <div><div class="crumb">Nhóm SCP404 · Lab ngày 19</div><div class="title">Micro-prototype: Nộp bài lab theo rubric</div></div>
+</header>
+
+<div class="index-wrap">
+  <div class="card">
+    <h1>Bắt đầu phiên thử</h1>
+    <p class="muted" style="margin-top:0">Ba phương án dùng chung một bài lab, một rubric và một bản nháp. Bạn sẽ dùng lần lượt cả ba phương án cho <b>cùng một nhiệm vụ</b>. Mỗi phương án mất khoảng 4 phút.</p>
+    <p class="small">Bấm thứ tự được giao cho phiên của bạn. Mỗi lần tải lại trang, prototype đều quay về trạng thái ban đầu (không lưu gì).</p>
+  </div>
+
+  <div class="card">
+    <h2>Thứ tự luân phiên</h2>
+    <div class="order-row"><b>Phiên 1 · A → B → C</b>
+      <a class="btn btn-primary" data-session="P01" href="option-a.html?order=ABC">Bắt đầu</a>
+      <a class="btn-link" data-session="P01" href="option-a.html?order=ABC#note">bắt đầu, có ghi chú điều phối</a></div>
+    <div class="order-row"><b>Phiên 2 · B → C → A</b>
+      <a class="btn btn-primary" data-session="H01" href="option-b.html?order=BCA">Bắt đầu</a>
+      <a class="btn-link" data-session="H01" href="option-b.html?order=BCA#note">bắt đầu, có ghi chú điều phối</a></div>
+    <div class="order-row"><b>Phiên 3 · C → A → B</b>
+      <a class="btn btn-primary" data-session="P02" href="option-c.html?order=CAB">Bắt đầu</a>
+      <a class="btn-link" data-session="P02" href="option-c.html?order=CAB#note">bắt đầu, có ghi chú điều phối</a></div>
+  </div>
+
+  <div class="card">
+    <h2>Mở riêng từng phương án</h2>
+    <div class="opt-grid">
+      <a class="btn" href="option-a.html">Phương án A</a>
+      <a class="btn" href="option-b.html">Phương án B</a>
+      <a class="btn" href="option-c.html">Phương án C</a>
+    </div>
+    <p class="small muted">Dùng để kiểm thử chéo nội bộ (Chặng 4, phút 65–75).</p>
+  </div>
+
+  <div class="card">
+    <h2>Dành cho người điều phối</h2>
+    <p class="small" style="margin-top:0">Mỗi lần bấm <b>Bắt đầu</b> ở trên sẽ mở một nhật ký thao tác mới trên máy này (giờ bấm, nút đã bấm, những lần dừng từ 3 giây trở lên). Nhật ký không ghi nội dung tester gõ và không gửi đi đâu.</p>
+    <a class="btn" href="log.html">📋 Xem nhật ký phiên vừa rồi</a>
+  </div>
+</div>
+<script>
+  document.querySelectorAll("[data-session]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var order = new URL(a.href).searchParams.get("order") || "";
+      try { localStorage.setItem("scp404-session-log", JSON.stringify({ startedAt: Date.now(), tester: a.dataset.session, order: order, events: [] })); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
