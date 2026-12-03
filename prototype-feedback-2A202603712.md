@@ -24,7 +24,7 @@
 | **Kết quả nộp**: bản gốc hay đã sửa, mấy mục | | | | *(chưa ghi lại cụ thể)* |
 
 **Câu nói đáng chú ý trong lúc thao tác (nguyên văn, ghi kèm phương án):**
-- …… *(Phong bổ sung nếu có ghi được)*
+- Không ghi lại được.
 
 ## 2. Phỏng vấn so sánh
 
@@ -50,12 +50,12 @@
    - Hỏi người điều phối 1 lần ("bấm đâu?"). Ở C và A, phải bấm Nộp bài thì bước review / tự kiểm mới hiện.
    - AI sai thì tự sửa được ngay: B dùng "AI sai, bỏ qua", C dùng Hoàn tác, không phải tải lại trang.
    - Chọn Option C ở phần phỏng vấn so sánh.
-2. **INTERPRETED** (nhóm suy đoán nguyên nhân) — *bản nháp, Phong rà lại*:
+2. **INTERPRETED** (nhóm suy đoán nguyên nhân):
    - Phản xạ bấm Nộp ngay cho thấy người học coi "nộp" là hành động mặc định, chưa quen dừng lại rà. Điều này khớp Pain B ngày 17 (lười kiểm tra lại bài).
    - Tester đọc cảnh báo đỏ ở C rồi không dám chấp nhận, và tự thấy C dễ khiến mình lười đọc: dấu hiệu tester có ý thức kiểm chứng nhưng cũng tự biết mình dễ bị cuốn theo bản AI soạn sẵn.
    - Nhầm "Áp dụng tất cả" là "Nộp luôn" ở C: nhãn nút chưa tách bạch giữa "áp dụng bản sửa vào bài" và "nộp bài".
    - Việc phải bấm Nộp thì bước kiểm mới hiện (ở A, C) khiến điểm bắt đầu chưa tự giải thích được — giống hệt điều H01 gặp.
-3. **DECIDED, NEXT CHANGE** (đề xuất của mình) — *bản nháp, Phong rà lại*: Ở Option C, **tách bạch nút "Áp dụng bản sửa" khỏi hành động "Nộp bài"**, và buộc người học xem/đối chiếu diff trước khi áp dụng, để không bấm "Áp dụng tất cả" theo quán tính như nộp luôn. Dữ kiện dẫn tới đề xuất: tester tưởng "Áp dụng tất cả" là nộp luôn, và tự nhận C dễ làm mình lười đọc, bấm đại.
+3. **DECIDED, NEXT CHANGE** (đề xuất của mình): Ở Option C, **tách bạch nút "Áp dụng bản sửa" khỏi hành động "Nộp bài"**, và buộc người học xem/đối chiếu diff trước khi áp dụng, để không bấm "Áp dụng tất cả" theo quán tính như nộp luôn. Dữ kiện dẫn tới đề xuất: tester tưởng "Áp dụng tất cả" là nộp luôn, và tự nhận C dễ làm mình lười đọc, bấm đại.
 4. **STILL UNPROVEN** (chưa đủ dữ liệu sau 1 người):
    - Chưa có lời nguyên văn của tester cho lý do chọn C và các câu phỏng vấn so sánh.
    - Chưa ghi lại kết quả nộp cuối cùng (bản gốc hay đã sửa, ở mỗi phương án).

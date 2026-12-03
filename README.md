@@ -55,7 +55,7 @@ Ba option dùng chung **một bài lab mẫu, một rubric 5 tiêu chí và mộ
 
 ### Nguyễn Tuấn Phong (2A202603712): phụ trách Option A
 
-*(Tự điền: phần đóng góp vào Human–AI Decision Table, việc dựng Option A, hỗ trợ đồng đội.)*
+Thử chéo 3 prototype, phát hiện và sửa lỗi giao diện (gộp nút Nộp trùng, giữ dòng nhiệm vụ, sửa diff R4). Điều phối phiên test với P01, ghi phiếu quan sát 7 hành vi và phỏng vấn so sánh.
 
 ### Nguyễn Đức Hải (2A202603943): phụ trách Option B
 
@@ -92,5 +92,5 @@ Chi tiết: [ai-support-log.md](ai-support-log.md).
 | Ai dùng | Công cụ | AI hỗ trợ khâu nào | Nhóm đã sửa/bác bỏ gì |
 |---|---|---|---|
 | Nguyễn Đức Hải | Claude Code | Đọc đề bài lab trên LMS; soạn nháp Chặng 1–3 từ Insight Summary ngày 17; viết mã HTML/CSS/JS cho 3 micro-prototype, dữ liệu mẫu và canned AI output | Chặng 1–3: Hải kiểm tra, sửa câu từ chưa chuẩn cho tự nhiên hơn. Prototype: Tuấn Phong và Tuấn Anh sửa sau khi bấm thử chéo. Phiếu ghi của Hải: AI chép ghi chép và soạn cùng mục INTERPRETED / DECIDED, Hải kiểm tra và sửa lại câu từ. |
-| Nguyễn Tuấn Phong | Claude Code + Claude in Chrome | Bấm thử 3 prototype tìm chỗ khó dùng và sửa lỗi giao diện trước khi test | *(Phong điền sau khi rà lại)* |
+| Nguyễn Tuấn Phong | Claude Code + Claude in Chrome | Bấm thử 3 prototype tìm chỗ khó dùng và sửa lỗi giao diện trước khi test | Giữ cả 3 bản sửa giao diện, không bỏ đề xuất nào. Phiếu ghi: AI chép quan sát vào bảng và soạn nháp INTERPRETED / DECIDED; Phong đã rà lại và sửa câu từ. |
 | Nguyễn Tuấn Anh | Google Antigravity | Rà soát checklist nộp bài; kiểm tra chéo mã nguồn Option C và sửa lỗi đường thoát / khôi phục bản nháp; chép ghi chép thực tế P02 vào phiếu và tổng hợp bảng đối chiếu Chặng 6 | *(Tuấn Anh điền sau khi rà lại)* |
