@@ -55,7 +55,7 @@ Ba option dùng chung **một bài lab mẫu, một rubric 5 tiêu chí và mộ
 
 ### Nguyễn Tuấn Phong (2A202603712): phụ trách Option A
 
-*(Tự điền: phần đóng góp vào Human–AI Decision Table, việc dựng Option A, hỗ trợ đồng đội.)*
+Thử chéo 3 prototype, phát hiện và sửa lỗi giao diện (gộp nút Nộp trùng, giữ dòng nhiệm vụ, sửa diff R4). Điều phối phiên test với P01, ghi phiếu quan sát 7 hành vi và phỏng vấn so sánh.
 
 ### Nguyễn Đức Hải (2A202603943): phụ trách Option B
 
