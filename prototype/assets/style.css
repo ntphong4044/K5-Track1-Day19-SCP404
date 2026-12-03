@@ -69,6 +69,9 @@ table.rubric th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
 .panel { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 110px); overflow: auto; }
 .panel .card { margin-bottom: 12px; }
 .task-card { border-left: 4px solid var(--brand); }
+.task-mini { border-left: 3px solid var(--brand); padding: 6px 10px; margin: 6px 0 8px; font-size: 13px; background: #fff; }
+.task-mini summary { cursor: pointer; }
+.task-mini p { margin: 6px 0 0; }
 .note-line { background: var(--brand-soft); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin: 8px 0; }
 
 .crit { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 10px; background: var(--surface); }

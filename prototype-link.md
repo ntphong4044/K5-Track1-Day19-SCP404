@@ -4,7 +4,7 @@
 
 ## Link online
 
-**GitHub Pages:** https://ntphong4044.github.io/K5-Track1-Day19-SCP404/prototype/ *(Phong cần bật Pages: Settings › Pages › Deploy from branch `main` / root)*
+**GitHub Pages:** https://ntphong4044.github.io/K5-Track1-Day19-SCP404/prototype/
 
 | Phương án | Link |
 |---|---|

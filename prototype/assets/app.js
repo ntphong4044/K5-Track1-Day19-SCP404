@@ -217,7 +217,7 @@
     { id: "P4", crit: "R4", sec: "s4", conf: "Trung bình",
       why: "Gắn bằng chứng từ Interview Record và nêu ẩn số.",
       from: "Người dùng ngại chuyển qua lại giữa nhiều app khi chuyển tiền.",
-      to: "Người dùng ngại chuyển qua lại giữa nhiều app khi chuyển tiền và dễ dán nhầm số tài khoản (bằng chứng: “…qua app ngân hàng dán vào, nhiều lúc dán nhầm”). Ẩn số: việc dán nhầm có thường dẫn tới chuyển sai tiền không?" }
+      to: "Người dùng ngại chuyển qua lại giữa nhiều app khi chuyển tiền và dễ dán nhầm số tài khoản (bằng chứng: “…qua app ngân hàng dán vào, nhiều lúc dán nhầm”). Ẩn số: nhóm chưa biết việc dán nhầm có thường dẫn tới chuyển sai tiền hay không." }
   ];
 
   /* ---------------------------------------------------------------------
@@ -357,6 +357,10 @@
     return '<div class="card task-card"><h2>Nhiệm vụ</h2><p class="small" style="margin:0">' + esc(TASK_TEXT) + "</p></div>";
   }
 
+  function renderTaskMini() {
+    return '<details class="task-mini"><summary><b>Nhiệm vụ:</b> nộp bài sao cho yên tâm không bị trừ điểm vì sót yêu cầu rubric</summary><p class="small">' + esc(TASK_TEXT) + "</p></details>";
+  }
+
   function renderFooter(opts) {
     // opts: { extra: html, submitLabel, submitDisabled, hint }
     opts = opts || {};
@@ -433,7 +437,6 @@
   }
 
   function openGateA() {
-    renderFooter({ submitLabel: "Nộp bài", submitDisabled: true, hint: "Hoàn tất bước tự kiểm ở bên phải →" });
     drawGateA();
   }
 
@@ -462,7 +465,7 @@
 
     $("#panel").innerHTML =
       '<div class="card">' +
-        "<h2>Tự kiểm trước khi nộp</h2>" +
+        "<h2>Tự kiểm trước khi nộp</h2>" + renderTaskMini() +
         '<div class="note-line">Bạn tự đánh giá bài theo từng tiêu chí của giảng viên. AI chỉ giải thích tiêu chí khi bạn hỏi; <b>AI không đọc bài của bạn</b>.</div>' +
         '<div class="small muted">Đã tự đánh giá ' + done + "/5 tiêu chí</div>" +
         rows +
@@ -470,7 +473,6 @@
           ? '<div class="warn-box">Bạn đánh dấu <b>' + fails.length + " tiêu chí chưa đạt</b> (" + fails.map((f) => f.id).join(", ") + "). Bạn có thể sửa ở bên trái rồi đổi lại thành “Đạt”, hoặc vẫn nộp.</div>"
           : "") +
         '<div class="row" style="margin-top:12px">' +
-          '<button class="btn btn-primary" id="a-submit"' + (done === 5 ? "" : " disabled") + ">" + (fails.length && done === 5 ? "Vẫn nộp bài" : "Nộp bài") + "</button>" +
           '<button class="btn" id="a-back">← Quay lại bài</button>' +
         "</div>" +
         '<button class="btn-link" id="a-skip" style="margin-top:6px">Nộp luôn, bỏ qua tự kiểm</button>' +
@@ -490,8 +492,12 @@
     });
     $("#a-back").onclick = startA;
     $("#a-skip").onclick = () => submit('<p class="small">Bạn đã <b>bỏ qua bước tự kiểm</b>.</p>');
-    const s = $("#a-submit");
-    if (s) s.onclick = () => submit(
+    renderFooter({
+      submitLabel: fails.length && done === 5 ? "Vẫn nộp bài" : "Nộp bài",
+      submitDisabled: done !== 5,
+      hint: done === 5 ? "" : "Tự đánh giá đủ 5 tiêu chí ở bên phải (" + done + "/5) →"
+    });
+    $("#btn-submit").onclick = () => submit(
       '<p class="small">Bạn tự đánh giá:</p><ul class="small">' +
       RUBRIC.map((r) => "<li>" + r.id + " · " + esc(r.title) + ": " + (A.marks[r.id] === "pass" ? '<span class="badge b-ok">Đạt</span>' : '<span class="badge b-bad">Chưa đạt</span>') + "</li>").join("") +
       "</ul>"
@@ -580,7 +586,7 @@
     }).join("");
 
     $("#panel").innerHTML =
-      '<div class="card"><h2>Kết quả đối chiếu' + (B.runs > 1 ? " (lần " + B.runs + ")" : "") + "</h2>" +
+      '<div class="card"><h2>Kết quả đối chiếu' + (B.runs > 1 ? " (lần " + B.runs + ")" : "") + "</h2>" + renderTaskMini() +
       '<div class="note-line">AI so bài với rubric của giảng viên. <b>AI có thể sai</b>. Đây không phải điểm chính thức, TA mới là người chấm. TA không thấy kết quả này.</div>' +
       '<div class="small"><span class="badge b-bad">' + counts.bad + ' chưa đạt</span> <span class="badge b-warn">' + (counts.unsure + counts.maybe) + ' cần xem lại</span> <span class="badge b-ok">' + counts.ok + " đạt</span></div>" +
       '<div class="small muted" style="margin-top:6px">Bấm vào đoạn bằng chứng để xem trong bài. Bạn tự sửa ở bên trái.</div>' +
@@ -663,7 +669,8 @@
   }
 
   function drawC() {
-    renderFooter({ submitDisabled: true, submitLabel: "Nộp bài", hint: "Chọn cách nộp ở bên phải →" });
+    renderFooter({ submitLabel: "Nộp bản hiện tại" });
+    $("#btn-submit").onclick = () => submit(summaryC());
     const pending = C_PATCHES.filter((p) => !C.patch[p.id]).length;
     const scoreRows = RUBRIC.map((r) => '<div class="score-row"><span>' + r.id + " · " + esc(r.title) + "</span><b>" + C_SCORES[r.id] + "</b></div>").join("");
 
@@ -691,7 +698,7 @@
     }).join("");
 
     $("#panel").innerHTML =
-      '<div class="card"><h2>Trước khi nộp: AI đã rà bài theo rubric</h2>' +
+      '<div class="card"><h2>Trước khi nộp: AI đã rà bài theo rubric</h2>' + renderTaskMini() +
       '<div class="note-line">AI đã so bài với rubric và <b>soạn sẵn đề xuất sửa</b>. Điểm dự kiến chỉ để tham khảo, không phải điểm chính thức, và TA không thấy. AI sẽ không tự nộp bài.</div>' +
       '<div class="small muted">Điểm dự kiến</div><div class="big-score">' + C_RANGE + "</div>" +
       "<details><summary class=\"small\">Xem điểm dự kiến từng tiêu chí</summary>" + scoreRows + "</details>" +
@@ -699,7 +706,6 @@
       (pending ? '<button class="btn" id="c-all">Áp dụng tất cả (' + pending + ")</button>" : "") +
       cards +
       '<div class="row" style="margin-top:14px">' +
-        '<button class="btn btn-primary" id="c-submit">Nộp bản hiện tại</button>' +
         '<button class="btn" id="c-back">← Quay lại bài</button>' +
       "</div>" +
       '<button class="btn-link" id="c-original" style="margin-top:6px">Bỏ qua tất cả, nộp bản gốc để TA chấm</button>' +
@@ -729,7 +735,6 @@
       C_PATCHES.forEach((p) => { if (!C.patch[p.id] && applyPatch(p, p.to)) C.patch[p.id] = "accepted"; });
       drawC(); toast("Đã áp dụng tất cả đề xuất. Bạn vẫn có thể hoàn tác từng mục.");
     };
-    $("#c-submit").onclick = () => submit(summaryC());
     $("#c-back").onclick = () => { C.state = "idle"; startC(); };
     $("#c-original").onclick = () => {
       C_PATCHES.slice().reverse().forEach((p) => { if (C.patch[p.id] === "accepted" || C.patch[p.id] === "edited") undoPatch(p); });
