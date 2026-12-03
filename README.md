@@ -59,7 +59,7 @@ Ba option dùng chung **một bài lab mẫu, một rubric 5 tiêu chí và mộ
 
 ### Nguyễn Đức Hải (2A202603943): phụ trách Option B
 
-*(Tự điền.)*
+Hoàn thành Chặng 1, 2, 3, 4.
 
 ### Nguyễn Tuấn Anh (2A202604089): phụ trách Option C
 
