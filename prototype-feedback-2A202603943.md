@@ -11,15 +11,17 @@
 
 ## 1. Quan sát theo từng phương án (Fact-First)
 
-| Tiêu điểm | Option A | Option B | Option C |
-|---|---|---|---|
-| **First Action**: nhìn/bấm gì đầu tiên | | | |
-| **Hesitation**: dừng ở đâu, cau mày, đọc lại | | | |
-| **Evidence**: A: ví dụ/Hỏi AI? B: đoạn trích, R5 sai? C: diff, cảnh báo đỏ R3? | | | |
-| **Misunderstanding**: tưởng X nhưng thực tế Y | | | |
-| **Help Needed**: số lần hỏi người điều phối + câu hỏi | | | |
-| **Correction / Recovery**: sửa bài? Bỏ qua / Từ chối / Hoàn tác / nộp bản gốc? | | | |
-| **Kết quả nộp**: bản gốc hay đã sửa, mấy mục | | | |
+> Ghi chép tại chỗ của người điều phối. Hành vi nào không ghi rõ xảy ra ở phương án nào thì để ở cột **Chung**.
+
+| Tiêu điểm | Option A | Option B | Option C | Chung (chưa ghi rõ phương án) |
+|---|---|---|---|---|
+| **First Action**: nhìn/bấm gì đầu tiên | | | | Nhìn vào đề bài → mở file README có sẵn và chỉnh sửa |
+| **Hesitation**: dừng ở đâu, cau mày, đọc lại | | | | Dừng, chần chừ sau bước AI review |
+| **Evidence**: A: ví dụ/Hỏi AI? B: đoạn trích, R5 sai? C: diff, cảnh báo đỏ R3? | | | | Có mở nguồn trích dẫn, có đọc cảnh báo về câu trả lời của AI về bài làm |
+| **Misunderstanding**: tưởng X nhưng thực tế Y | Nhầm lẫn các nút: tưởng câu giải thích của AI (Hỏi AI) là ví dụ mẫu | | | |
+| **Help Needed**: số lần hỏi người điều phối + câu hỏi | Xem cột C | | **1 lần**, hỏi bấm vào đâu. Khi vào phương án C (và A), tester bấm luôn **Nộp bài** thì phản hồi mới hiện ra | Tổng: 1 lần |
+| **Correction / Recovery**: sửa bài? Bỏ qua / Từ chối / Hoàn tác / nộp bản gốc? | | | | Khi AI sai, tester tự sửa bài luôn được |
+| **Kết quả nộp**: bản gốc hay đã sửa, mấy mục | | | | |
 
 **Câu nói đáng chú ý trong lúc thao tác (nguyên văn, ghi kèm phương án):**
 - ……
@@ -38,7 +40,13 @@
 
 ## 3. Bốn tầng tư duy
 
-1. **OBSERVED** (chỉ thao tác và lời nguyên văn): ……
+1. **OBSERVED** (chỉ thao tác và lời nguyên văn):
+   - Thao tác đầu tiên: nhìn đề bài, rồi mở file README có sẵn và chỉnh sửa.
+   - Dừng, chần chừ sau bước AI review.
+   - Có mở nguồn trích dẫn và đọc cảnh báo về câu trả lời của AI về bài làm.
+   - Ở Option A, nhầm lẫn các nút: tưởng câu giải thích của AI là ví dụ mẫu.
+   - Hỏi người điều phối 1 lần (bấm vào đâu). Ở C (và A), tester bấm luôn Nộp bài thì phản hồi mới hiện.
+   - Khi AI sai, tester tự sửa bài luôn được.
 2. **INTERPRETED** (nhóm suy đoán nguyên nhân): ……
 3. **DECIDED, NEXT CHANGE** (đề xuất của mình): ……
 4. **STILL UNPROVEN** (chưa đủ dữ liệu sau 1 người): ……
