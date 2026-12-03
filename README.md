@@ -63,7 +63,7 @@ Hoàn thành Chặng 1, 2, 3, 4.
 
 ### Nguyễn Tuấn Anh (2A202604089): phụ trách Option C
 
-*(Tự điền.)*
+Phụ trách rà soát Option C, sửa đường thoát và bảo toàn bản nháp trong app.js, test trực tiếp với P02 và tổng hợp Chặng 6
 
 ---
 
@@ -71,7 +71,7 @@ Hoàn thành Chặng 1, 2, 3, 4.
 
 > Kịch bản và 7 hành vi quan sát (Chặng 5): [test-script.md](test-script.md).
 >
-> ⏳ **Chưa có dữ liệu.** Phần này điền sau Chặng 6, khi 3 thành viên đã thử với P01, H01, P02. Không điền trước, không suy đoán.
+> Với Hypothesis Problem này, nhóm đã thử 3 hướng (A/B/C) với P01, H01 và P02. Cả 3 người thử đều xem trích dẫn/cảnh báo khi kiểm tra bài (P01 và P02 chặn được trích dẫn bịa ở C; P02 phát hiện R5 AI sai ở B), nhưng **3/3 người đều vướng ở điểm bắt đầu kích hoạt bước kiểm tra** và H01, P02 đều nộp bản gốc ở các phương án phải tự gõ sửa (A, B), nên vòng sau nhóm sẽ sửa điểm bắt đầu kích hoạt kiểm tra bài. *(Chưa kết luận giải pháp đã được chứng minh).*
 
 | Tester | Người điều phối | Thứ tự | Phiếu ghi |
 |---|---|---|---|
@@ -80,8 +80,8 @@ Hoàn thành Chặng 1, 2, 3, 4.
 | P02 | Nguyễn Tuấn Anh | C → A → B | [prototype-feedback-2A202604089.md](prototype-feedback-2A202604089.md) |
 
 - **Tổng hợp 3 phiên:** [group-feedback-synthesis.md](group-feedback-synthesis.md)
-- **Next Change:** *(chưa chốt)*
-- **Still Unproven:** *(chưa chốt)*
+- **Next Change:** Làm rõ điểm bắt đầu kích hoạt bước kiểm tra bài (đưa nút kiểm tra lên đầu khung bên phải, tách khỏi nút *Nộp bài* ở chân trang) — dựa trên việc 3/3 người đều hỏi *"bấm đâu?"* hoặc bấm nhầm *Nộp bài* 3 lần ở B.
+- **Still Unproven:** Người học có tự sửa bài khi làm bài thật tính điểm hay không (H01 và P02 đều nộp bản gốc ở A/B); mức tự trị nào phù hợp nhất (P01 chọn C, P02 chọn B, H01 chọn A); thiếu nhật ký máy ghi và lời nguyên văn đầy đủ ở các phiên.
 
 ---
 
@@ -93,4 +93,4 @@ Chi tiết: [ai-support-log.md](ai-support-log.md).
 |---|---|---|---|
 | Nguyễn Đức Hải | Claude Code | Đọc đề bài lab trên LMS; soạn nháp Chặng 1–3 từ Insight Summary ngày 17; viết mã HTML/CSS/JS cho 3 micro-prototype, dữ liệu mẫu và canned AI output | Chặng 1–3: Hải kiểm tra, sửa câu từ chưa chuẩn cho tự nhiên hơn. Prototype: Tuấn Phong và Tuấn Anh sửa sau khi bấm thử chéo. Phiếu ghi của Hải: AI chép ghi chép và soạn cùng mục INTERPRETED / DECIDED, Hải kiểm tra và sửa lại câu từ. |
 | Nguyễn Tuấn Phong | Claude Code + Claude in Chrome | Bấm thử 3 prototype tìm chỗ khó dùng và sửa lỗi giao diện trước khi test | *(Phong điền sau khi rà lại)* |
-| Nguyễn Tuấn Anh | Google Antigravity | Rà soát checklist nộp bài; kiểm tra chéo mã nguồn Option C với bản thiết kế và sửa lỗi đường thoát / khôi phục bản nháp | *(Tuấn Anh điền sau khi rà lại)* |
+| Nguyễn Tuấn Anh | Google Antigravity | Rà soát checklist nộp bài; kiểm tra chéo mã nguồn Option C và sửa lỗi đường thoát / khôi phục bản nháp; chép ghi chép thực tế P02 vào phiếu và tổng hợp bảng đối chiếu Chặng 6 | *(Tuấn Anh điền sau khi rà lại)* |

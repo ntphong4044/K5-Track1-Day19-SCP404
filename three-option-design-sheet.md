@@ -169,7 +169,7 @@ Link chạy prototype: [prototype-link.md](prototype-link.md). Mã nguồn: [pro
 - *Watch for:* bấm "Áp dụng tất cả" ngay không; có đọc cảnh báo đỏ không; có dùng Hoàn tác không; có sửa tay bản sửa không; phản ứng với điểm dự kiến (lo lắng? tin ngay?); có chọn "nộp bản gốc" không.
 - *Do not explain:* bản sửa R3 là bịa; nút "Dừng"; ý nghĩa khoảng điểm dự kiến.
 
-> **Gate 4 — Test-ready (tự rà trước khi đi test):** ✅ tự vận hành, có hướng dẫn nhiệm vụ trên màn hình bối cảnh · ✅ cùng fixture · ✅ nội dung thật, không Lorem Ipsum · ✅ nút sửa/huỷ/quay lại nhìn thấy được · ✅ có reset. ⏳ **Còn phải làm trên lớp:** 3 thành viên bấm thử chéo bài của nhau (phút 65–75) để xác nhận cổng này.
+> **Gate 4 — Test-ready (tự rà trước khi đi test):** ✅ tự vận hành, có hướng dẫn nhiệm vụ trên màn hình bối cảnh · ✅ cùng fixture · ✅ nội dung thật, không Lorem Ipsum · ✅ nút sửa/huỷ/quay lại nhìn thấy được · ✅ có reset · ✅ Đã bấm thử chéo và sửa lỗi giao diện trước khi đi test (xem [ai-support-log.md](ai-support-log.md) dòng 3–4).
 
 ---
 
